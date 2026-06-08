@@ -21,7 +21,7 @@ claude工作展示/
 │   ├─ 状态文件载荷.cs              →   JSON 反序列化目标
 │   └─ 状态聚合器.cs                →   Dictionary<会话ID, 实例状态> + 心跳检查
 ├─ 信号源/
-│   └─ 状态文件监听器.cs            →   FileSystemWatcher 监 D:\Ebeam\Config\HUD状态
+│   └─ 状态文件监听器.cs            →   FileSystemWatcher 监 D:\chenzongheng\Config\HUD状态
 ├─ 配色/
 │   └─ 命令配色服务.cs              →   语义白名单 + hash 兜底 + 用户自定义
 ├─ 配置/
@@ -46,7 +46,7 @@ Claude Code (PowerShell 终端)
    ↓ hook 触发
 PowerShell Hook 脚本
    ↓ 原子写
-D:\Ebeam\Config\HUD状态\实例_{会话ID}.json
+D:\chenzongheng\Config\HUD状态\实例_{会话ID}.json
    ↓ FileSystemWatcher
 HUD 程序聚合器
    ↓ ObservableCollection<实例状态>
@@ -69,7 +69,7 @@ HUD 窗口(单实例展开/多实例折叠)
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\Ebeam\\陈纵横\\claude工作展示\\Hook脚本\\提交时.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\chenzongheng\\陈纵横\\claude工作展示\\Hook脚本\\提交时.ps1\""
           }
         ]
       }
@@ -79,7 +79,7 @@ HUD 窗口(单实例展开/多实例折叠)
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\Ebeam\\陈纵横\\claude工作展示\\Hook脚本\\工具前.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\chenzongheng\\陈纵横\\claude工作展示\\Hook脚本\\工具前.ps1\""
           }
         ]
       }
@@ -89,7 +89,7 @@ HUD 窗口(单实例展开/多实例折叠)
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\Ebeam\\陈纵横\\claude工作展示\\Hook脚本\\工具后.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\chenzongheng\\陈纵横\\claude工作展示\\Hook脚本\\工具后.ps1\""
           }
         ]
       }
@@ -99,7 +99,7 @@ HUD 窗口(单实例展开/多实例折叠)
         "hooks": [
           {
             "type": "command",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\Ebeam\\陈纵横\\claude工作展示\\Hook脚本\\停止时.ps1\""
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"D:\\chenzongheng\\陈纵横\\claude工作展示\\Hook脚本\\停止时.ps1\""
           }
         ]
       }
@@ -115,7 +115,7 @@ HUD 窗口(单实例展开/多实例折叠)
 `Hook脚本\模拟数据.ps1` 会循环产生几个假实例,直接跑 HUD 就能看见样式。运行:
 
 ```powershell
-pwsh D:\Ebeam\陈纵横\claude工作展示\Hook脚本\模拟数据.ps1
+pwsh D:\chenzongheng\陈纵横\claude工作展示\Hook脚本\模拟数据.ps1
 ```
 
 ## 看板(收纳低频软件)
@@ -126,14 +126,14 @@ HUD 底部「快捷按钮栏」之下新增一栏「看板入口」。每个分�
 
 - 高频入口仍放快捷按钮栏,偶尔才用的软件收进分类看板,按需展开,不占 HUD 垂直空间。
 - 分类的增删 / 改名 / 换图标在 ⚙ 设置窗口「看板分类」区;软件项只能靠拖拽进看板。
-- 拖入的 `.lnk` 会复制一份到 `D:\Ebeam\Config\HUD看板快捷方式\`,即使日后删了桌面原快捷方式也不失效。
+- 拖入的 `.lnk` 会复制一份到 `D:\chenzongheng\Config\HUD看板快捷方式\`,即使日后删了桌面原快捷方式也不失效。
 - 图标用 Win32 `SHGetFileInfo` 运行时提取(零额外依赖),启动统一走 `ShellExecute`。
 
 ## 配置文件
 
-- 状态目录: `D:\Ebeam\Config\HUD状态\实例_{会话ID}.json`
-- HUD 配置: `D:\Ebeam\Config\HUD配置.xml`(窗口位置、最大展示数、不透明度、快捷按钮、看板分类等)
-- 看板快捷方式副本: `D:\Ebeam\Config\HUD看板快捷方式\`
+- 状态目录: `D:\chenzongheng\Config\HUD状态\实例_{会话ID}.json`
+- HUD 配置: `D:\chenzongheng\Config\HUD配置.xml`(窗口位置、最大展示数、不透明度、快捷按钮、看板分类等)
+- 看板快捷方式副本: `D:\chenzongheng\Config\HUD看板快捷方式\`
 
 ## 后续可扩展
 

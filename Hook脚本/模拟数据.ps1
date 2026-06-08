@@ -4,7 +4,7 @@
 . "$PSScriptRoot\公共.ps1"
 
 $实例集 = @(
-    @{ 会话ID="sim-electron"; 工作目录="D:\Ebeam\陈纵横";     末级目录名="陈纵横"     },
+    @{ 会话ID="sim-electron"; 工作目录="D:\chenzongheng\陈纵横";     末级目录名="陈纵横"     },
     @{ 会话ID="sim-translate"; 工作目录="D:\Docs\翻译";        末级目录名="翻译"        },
     @{ 会话ID="sim-sandbox";   工作目录="C:\Sandbox\测试";     末级目录名="测试"        },
     @{ 会话ID="sim-misc";      工作目录="C:\Misc\隔壁";        末级目录名="隔壁"        }

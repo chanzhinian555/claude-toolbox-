@@ -13,7 +13,7 @@ public partial class 看板窗口 : Window
     private readonly HUD配置服务 _配置服务;
 
     // 拖入的 .lnk 复制到这里, 避免用户事后删了桌面原快捷方式导致看板项失效
-    private static readonly string 快捷方式目录 = @"D:\Ebeam\Config\HUD看板快捷方式";
+    private static readonly string 快捷方式目录 = @"D:\chenzongheng\Config\HUD看板快捷方式";
 
     public 看板窗口(看板分类项 分类, HUD配置服务 配置服务)
     {

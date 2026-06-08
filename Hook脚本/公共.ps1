@@ -15,7 +15,7 @@ try {
     [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 } catch { }
 
-$状态目录 = "D:\Ebeam\Config\HUD状态"
+$状态目录 = "D:\chenzongheng\Config\HUD状态"
 try {
     if (-not (Test-Path $状态目录)) {
         New-Item -Path $状态目录 -ItemType Directory -Force | Out-Null

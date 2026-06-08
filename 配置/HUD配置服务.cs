@@ -5,7 +5,7 @@ namespace claude工作展示.配置;
 
 public class HUD配置服务
 {
-    private static readonly string 配置目录 = @"D:\Ebeam\Config";
+    private static readonly string 配置目录 = @"D:\chenzongheng\Config";
     private static readonly string 配置文件 = Path.Combine(配置目录, "HUD配置.xml");
     private static readonly XmlSerializer 序列化器 = new(typeof(HUD配置));
 
@@ -21,11 +21,11 @@ public class HUD配置服务
         // 首次使用 / 配置里没快捷按钮 → 填默认 4 个
         if (_当前配置.快捷按钮.Count == 0)
         {
-            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "📦", 名字 = "版本", 路径 = @"C:\ProgramData\Ebeam\Config\" });
-            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "⚙",  名字 = "配置", 路径 = @"D:\Ebeam\Config" });
-            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "📜", 名字 = "日志", 路径 = @"D:\Ebeam\Logs\All" });
-            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "▶",  名字 = "主程序", 路径 = @"D:\Ebeam\陈纵横\Shell\bin\Debug\eBeam-TES.exe" });
-            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "▶",  名字 = "主程序472", 路径 = @"D:\Ebeam\陈纵横\Shell\bin\Debug\net472\eBeam-TES.exe" });
+            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "📦", 名字 = "版本", 路径 = @"C:\ProgramData\chenzongheng\Config\" });
+            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "⚙",  名字 = "配置", 路径 = @"D:\chenzongheng\Config" });
+            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "📜", 名字 = "日志", 路径 = @"D:\chenzongheng\Logs\All" });
+            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "▶",  名字 = "主程序", 路径 = @"D:\chenzongheng\陈纵横\Shell\bin\Debug\chenzongheng-TES.exe" });
+            _当前配置.快捷按钮.Add(new 快捷按钮项 { 图标 = "▶",  名字 = "主程序472", 路径 = @"D:\chenzongheng\陈纵横\Shell\bin\Debug\net472\chenzongheng-TES.exe" });
         }
         // 首次使用 / 配置里没看板分类 → 给一个空的默认分类, 让用户开箱即见入口
         if (_当前配置.看板分类.Count == 0)

@@ -203,7 +203,7 @@
         </StackPanel>
 
         <TextBlock Grid.Row="4"
-                   Text="状态目录: D:\Ebeam\Config\HUD状态&#x0A;配置文件: D:\Ebeam\Config\HUD配置.xml"
+                   Text="状态目录: D:\chenzongheng\Config\HUD状态&#x0A;配置文件: D:\chenzongheng\Config\HUD配置.xml"
                    Foreground="#7A7A82" FontSize="11"
                    VerticalAlignment="Bottom"/>
 

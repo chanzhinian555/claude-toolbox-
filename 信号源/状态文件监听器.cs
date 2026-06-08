@@ -6,7 +6,7 @@ namespace claude工作展示.信号源;
 
 public class 状态文件监听器 : IDisposable
 {
-    public static readonly string 状态目录 = @"D:\Ebeam\Config\HUD状态";
+    public static readonly string 状态目录 = @"D:\chenzongheng\Config\HUD状态";
     private const string 文件通配 = "实例_*.json";
     private const string 额度文件名 = "_额度.json";
 
