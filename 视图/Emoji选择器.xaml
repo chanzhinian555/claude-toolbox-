@@ -1,0 +1,79 @@
+<Window x:Class="claude工作展示.视图.Emoji选择器"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择图标"
+        Width="340" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Border CornerRadius="10"
+            Background="#FAFAFA"
+            BorderBrush="#E5E5E5"
+            BorderThickness="1"
+            Padding="14">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.18" Color="Black"/>
+        </Border.Effect>
+        <StackPanel>
+            <DockPanel>
+                <TextBlock Text="选择图标"
+                           FontFamily="Microsoft YaHei UI"
+                           FontSize="13" FontWeight="SemiBold"
+                           Foreground="#1A1A1A"/>
+                <Button DockPanel.Dock="Right" Content="✕"
+                        Width="22" Height="22"
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="#888" Click="取消_点击"/>
+            </DockPanel>
+
+            <ItemsControl x:Name="网格" Margin="0,10,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="8"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding}"
+                                Width="34" Height="34"
+                                Margin="1"
+                                FontFamily="Segoe UI Emoji" FontSize="18"
+                                Background="White"
+                                BorderBrush="#E5E5E5" BorderThickness="1"
+                                Cursor="Hand"
+                                Click="Emoji_点击"
+                                Tag="{Binding}">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="6"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <DockPanel Margin="0,12,0,0">
+                <TextBlock Text="自定义:" Width="56" VerticalAlignment="Center"
+                           FontFamily="Microsoft YaHei UI" FontSize="11"
+                           Foreground="#888"/>
+                <Button DockPanel.Dock="Right" Content="使用"
+                        Width="48" Height="26"
+                        Background="#E74C3C" Foreground="White" BorderThickness="0"
+                        FontFamily="Microsoft YaHei UI"
+                        Click="自定义_点击" Margin="6,0,0,0"/>
+                <TextBox x:Name="自定义框"
+                         Padding="6,3"
+                         FontFamily="Segoe UI Emoji" FontSize="14"
+                         Background="White" Foreground="#1A1A1A"
+                         BorderBrush="#D5D5D5"/>
+            </DockPanel>
+            <TextBlock Text="或粘贴任意 emoji / 单字符自定义"
+                       FontFamily="Microsoft YaHei UI" FontSize="10" Foreground="#B0B0B0"
+                       Margin="0,4,0,0"/>
+        </StackPanel>
+    </Border>
+</Window>

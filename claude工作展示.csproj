@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- 输出 exe 显示名; RootNamespace 显式保持原值, 避免改动 XAML 编译命名空间 -->
+    <AssemblyName>Claude百宝箱</AssemblyName>
+    <RootNamespace>claude工作展示</RootNamespace>
+    <!-- exe/快捷方式/任务管理器图标 (三色灯). 由 GDI Icon.Save 生成的标准 ICO, GDI/WPF 均可解 -->
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 同一 ico 作为资源打包, 供 Window.Icon (Alt+Tab/任务管理器窗口缩略图) 使用 -->
+    <Resource Include="app.ico" />
+  </ItemGroup>
+
+</Project>

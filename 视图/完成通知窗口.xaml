@@ -1,0 +1,46 @@
+<Window x:Class="claude工作展示.视图.完成通知窗口"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="280" SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        Focusable="False"
+        ShowActivated="False">
+    <Border CornerRadius="10"
+            Background="#FFFFFF"
+            BorderBrush="#E5E5E5"
+            BorderThickness="1"
+            Padding="14,12,14,14">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="18" ShadowDepth="2" Opacity="0.2" Color="Black"/>
+        </Border.Effect>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Ellipse x:Name="圆点"
+                     Grid.Column="0"
+                     Width="10" Height="10"
+                     Fill="#27AE60"
+                     VerticalAlignment="Top"
+                     Margin="0,5,10,0"/>
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="标题文本"
+                           FontFamily="Microsoft YaHei UI"
+                           FontSize="13" FontWeight="SemiBold"
+                           Foreground="#1A1A1A"
+                           TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="副文本"
+                           FontFamily="Microsoft YaHei UI"
+                           FontSize="10" Foreground="#888888"
+                           Margin="0,3,0,0"
+                           TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

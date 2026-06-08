@@ -1,0 +1,9 @@
+# Visual Studio 本地缓存（会被 VS 独占锁定，入库/复制都会报 Permission denied，切勿跟踪）
+.vs/
+
+# 构建产物（目标机器重新 build 即可，不该入库）
+[Bb]in/
+[Oo]bj/
+
+# 用户本地配置
+*.user

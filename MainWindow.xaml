@@ -1,0 +1,542 @@
+<Window x:Class="claude工作展示.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:claude工作展示.视图"
+        xmlns:cv="clr-namespace:claude工作展示.视图"
+        mc:Ignorable="d"
+        Title="Claude百宝箱"
+        Icon="app.ico"
+        Width="260"
+        MinHeight="80"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual">
+
+    <Window.Resources>
+        <cv:状态转灯色 x:Key="状态转灯色"/>
+        <cv:状态转灯泡亮度 x:Key="状态转灯泡亮度"/>
+        <cv:状态转文字 x:Key="状态转文字"/>
+        <cv:颜色转画刷 x:Key="颜色转画刷"/>
+        <cv:耗时转文字 x:Key="耗时转文字"/>
+        <cv:布尔转可见 x:Key="布尔转可见"/>
+        <cv:布尔转可见 x:Key="布尔转可见反" 反向="True"/>
+
+        <Style x:Key="快捷按钮样式" TargetType="Button">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="BorderBrush" Value="#E5E5E5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#1A1A1A"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFF0EF"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#E74C3C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <SolidColorBrush x:Key="背景画刷" Color="#FAFAFA"/>
+        <SolidColorBrush x:Key="副背景画刷" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="边框画刷" Color="#E5E5E5"/>
+        <SolidColorBrush x:Key="主文字画刷" Color="#1A1A1A"/>
+        <SolidColorBrush x:Key="副文字画刷" Color="#888888"/>
+        <SolidColorBrush x:Key="强调画刷" Color="#E74C3C"/>
+        <SolidColorBrush x:Key="交通灯外框画刷" Color="#1A1A1A"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource 主文字画刷}"/>
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="14"
+            Background="{StaticResource 背景画刷}"
+            BorderBrush="{StaticResource 边框画刷}"
+            BorderThickness="1"
+            Padding="0">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="2" Opacity="0.15" Color="Black"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏：拖动 + 折叠/展开切换 + 设置 + 关闭 -->
+            <Grid Grid.Row="0"
+                  Background="Transparent"
+                  MouseLeftButtonDown="标题栏_鼠标按下"
+                  Height="28">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="14,7,0,0">
+                    <TextBlock Text="Claude"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="{StaticResource 主文字画刷}"/>
+                    <TextBlock Text=" × "
+                               FontSize="12"
+                               Foreground="{StaticResource 副文字画刷}"/>
+                    <TextBlock Text="{Binding 总实例数, Mode=OneWay}"
+                               FontSize="12" FontWeight="SemiBold"
+                               Foreground="{StaticResource 强调画刷}"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" x:Name="折叠切换按钮"
+                        Width="24" Height="20"
+                        Click="折叠切换_点击"
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource 副文字画刷}"
+                        Content="⇕" FontSize="12"
+                        ToolTip="折叠 / 展开"/>
+                <Button Grid.Column="2"
+                        Width="24" Height="20"
+                        Click="设置_点击"
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource 副文字画刷}"
+                        Content="⚙" FontSize="12"
+                        ToolTip="设置"/>
+                <Button Grid.Column="3"
+                        Width="24" Height="20"
+                        Margin="0,0,4,0"
+                        Click="关闭_点击"
+                        Background="Transparent" BorderThickness="0"
+                        Foreground="{StaticResource 副文字画刷}"
+                        Content="✕" FontSize="11"
+                        ToolTip="关闭"/>
+            </Grid>
+
+            <!-- 折叠模式：一行小灯 + 数量(有实例且折叠时显示) -->
+            <Border Grid.Row="1"
+                    Padding="12,4,12,10"
+                    Visibility="{Binding 是折叠态有内容, Converter={StaticResource 布尔转可见}}">
+                <ItemsControl ItemsSource="{Binding 显示视图}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2,8,2" ToolTip="{Binding 用户可见名}">
+                                <Grid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="移除这盏灯"
+                                                  Click="移除实例_点击"
+                                                  CommandParameter="{Binding 会话ID}"/>
+                                    </ContextMenu>
+                                </Grid.ContextMenu>
+                                <Ellipse Width="14" Height="14"
+                                         Fill="{Binding 当前状态, Converter={StaticResource 状态转灯色}}"
+                                         Stroke="#1A1A1A" StrokeThickness="0.6"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- 空状态占位:无实例时显示提示文字 -->
+            <Border Grid.Row="1"
+                    Padding="14,10,14,14"
+                    Visibility="{Binding 是空状态, Converter={StaticResource 布尔转可见}}">
+                <StackPanel>
+                    <TextBlock Text="等待 Claude Code 上报状态…"
+                               FontSize="12"
+                               Foreground="{StaticResource 副文字画刷}"
+                               TextWrapping="Wrap"/>
+                    <TextBlock Text="启动一个 Claude Code 会话即可"
+                               FontSize="10"
+                               Foreground="#B0B0B0"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 展开模式：竖向实例卡片堆 -->
+            <ItemsControl Grid.Row="2"
+                          ItemsSource="{Binding 显示视图}"
+                          Visibility="{Binding 展开模式, Converter={StaticResource 布尔转可见}}"
+                          Margin="8,0,8,8">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,5,0,0"
+                                CornerRadius="10"
+                                Padding="12,10,12,11"
+                                Tag="{Binding 会话ID}"
+                                Cursor="Hand"
+                                ToolTip="双击打开工作目录"
+                                MouseLeftButtonDown="卡片_鼠标按下">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource 副背景画刷}"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource 边框画刷}"/>
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding 等待响应}" Value="True">
+                                            <Setter Property="BorderBrush">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="#E74C3C"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Setter Property="BorderThickness" Value="2"/>
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="#FFF5F4"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                         From="1.0" To="0.55"
+                                                                         Duration="0:0:0.7"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                            <DataTrigger.ExitActions>
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                                         To="1.0" Duration="0:0:0.2"/>
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.ExitActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Border.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="重命名"
+                                              Click="重命名_点击"
+                                              CommandParameter="{Binding 会话ID}"/>
+                                    <MenuItem Header="移除这盏灯"
+                                              Click="移除实例_点击"
+                                              CommandParameter="{Binding 会话ID}"/>
+                                    <MenuItem Header="复制工作目录"
+                                              Click="复制工作目录_点击"
+                                              CommandParameter="{Binding 工作目录}"/>
+                                </ContextMenu>
+                            </Border.ContextMenu>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 左侧:迷你交通灯(深色外框 + 竖向三圆灯) -->
+                                <Border Grid.Column="0"
+                                        Background="{StaticResource 交通灯外框画刷}"
+                                        CornerRadius="5"
+                                        Padding="3,4,3,4"
+                                        VerticalAlignment="Top"
+                                        Margin="0,2,12,0">
+                                    <StackPanel Orientation="Vertical">
+                                        <Ellipse Width="12" Height="12" Margin="0,0,0,2"
+                                                 Fill="{Binding 当前状态, Converter={StaticResource 状态转灯泡亮度}, ConverterParameter=红}"/>
+                                        <Ellipse Width="12" Height="12" Margin="0,0,0,2"
+                                                 Fill="{Binding 当前状态, Converter={StaticResource 状态转灯泡亮度}, ConverterParameter=黄}"/>
+                                        <Ellipse Width="12" Height="12"
+                                                 Fill="{Binding 当前状态, Converter={StaticResource 状态转灯泡亮度}, ConverterParameter=绿}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- 右侧:信息区 -->
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding 用户可见名}"
+                                               FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{StaticResource 主文字画刷}"
+                                               TextTrimming="CharacterEllipsis"/>
+
+                                    <!-- 命令 badge + 详情 -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0"
+                                                Visibility="{Binding 当前命令名, Converter={x:Static cv:命令名转可见.实例}}">
+                                        <Border Background="{Binding 命令颜色, Converter={StaticResource 颜色转画刷}}"
+                                                CornerRadius="4" Padding="6,1,6,2">
+                                            <TextBlock Text="{Binding 当前命令名}"
+                                                       FontSize="10" Foreground="White"
+                                                       FontWeight="SemiBold"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding 命令详情}"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource 主文字画刷}"
+                                                   Margin="7,0,0,0"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxWidth="180"/>
+                                    </StackPanel>
+
+                                    <!-- 状态文字 + 耗时 -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                        <TextBlock Text="{Binding 当前状态, Converter={StaticResource 状态转文字}}"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource 副文字画刷}"/>
+                                        <TextBlock Text=" · "
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource 副文字画刷}"/>
+                                        <TextBlock Text="{Binding 当前命令耗时, Converter={StaticResource 耗时转文字}}"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource 副文字画刷}"/>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{Binding 最近改动文件}"
+                                               FontSize="10"
+                                               Foreground="{StaticResource 副文字画刷}"
+                                               TextTrimming="CharacterEllipsis"
+                                               Margin="0,3,0,0"
+                                               Visibility="{Binding 最近改动文件, Converter={x:Static cv:命令名转可见.实例}}"/>
+
+                                    <!-- spark line: 最近 30 分钟活动 -->
+                                    <ItemsControl ItemsSource="{Binding 活动历史}"
+                                                  Margin="0,6,0,0"
+                                                  HorizontalAlignment="Left"
+                                                  ToolTip="最近 30 分钟活动 (每格 1 分钟)">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="5" Height="7"
+                                                        CornerRadius="1"
+                                                        Margin="0,0,1,0"
+                                                        Background="{Binding 状态, Converter={StaticResource 状态转灯色}}"
+                                                        ToolTip="{Binding 开始, StringFormat='HH:mm'}"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- 底部:5h / 7d 使用额度 -->
+            <Border Grid.Row="3"
+                    Padding="10,6,10,10"
+                    BorderBrush="{StaticResource 边框画刷}"
+                    BorderThickness="0,1,0,0"
+                    Visibility="{Binding 额度.有数据, Converter={StaticResource 布尔转可见}}">
+                <StackPanel>
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="5h"
+                                   FontSize="10" Foreground="{StaticResource 副文字画刷}"
+                                   VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" Height="6" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <Border Background="#EDEDED" CornerRadius="3"/>
+                            <Border HorizontalAlignment="Left" CornerRadius="3"
+                                    Background="{StaticResource 强调画刷}"
+                                    Width="{Binding 额度.五小时百分比, Converter={x:Static cv:百分比转宽度.实例}, ConverterParameter=210}"/>
+                        </Grid>
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding 额度.五小时百分比, StringFormat={}{0:F0}%, FallbackValue=--}"
+                                   FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource 主文字画刷}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="42"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="7d"
+                                   FontSize="10" Foreground="{StaticResource 副文字画刷}"
+                                   VerticalAlignment="Center"/>
+                        <Grid Grid.Column="1" Height="6" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <Border Background="#EDEDED" CornerRadius="3"/>
+                            <Border HorizontalAlignment="Left" CornerRadius="3"
+                                    Background="#777777"
+                                    Width="{Binding 额度.七天百分比, Converter={x:Static cv:百分比转宽度.实例}, ConverterParameter=210}"/>
+                        </Grid>
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding 额度.七天百分比, StringFormat={}{0:F0}%, FallbackValue=--}"
+                                   FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource 主文字画刷}"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <TextBlock Text="{Binding 额度.模型}"
+                               FontSize="9" Foreground="#B0B0B0"
+                               Margin="0,6,0,0"
+                               HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 快捷按钮: 数据绑定动态生成,可在设置里增删/重命名/改路径 -->
+            <Border Grid.Row="4"
+                    Padding="8,8,8,8"
+                    BorderBrush="{StaticResource 边框画刷}"
+                    BorderThickness="0,1,0,0">
+                <ItemsControl ItemsSource="{Binding 快捷按钮列表}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="4"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource 快捷按钮样式}"
+                                    Click="快捷按钮_点击"
+                                    Tag="{Binding 路径}"
+                                    ToolTip="{Binding 路径}"
+                                    Height="42">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding 图标}"
+                                               FontFamily="Segoe UI Emoji" FontSize="14"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding 名字}"
+                                               FontSize="10"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- 看板入口栏: 每个分类一个按钮, 点击在右侧弹出看板浮窗(收纳低频软件) -->
+            <Border Grid.Row="5"
+                    Padding="8,8,8,8"
+                    BorderBrush="{StaticResource 边框画刷}"
+                    BorderThickness="0,1,0,0">
+                <ItemsControl ItemsSource="{Binding 看板分类列表}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource 快捷按钮样式}"
+                                    Click="看板入口_点击"
+                                    Tag="{Binding}"
+                                    ToolTip="点击在右侧打开看板"
+                                    Height="32" MinWidth="56"
+                                    Padding="8,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding 图标}"
+                                               FontFamily="Segoe UI Emoji" FontSize="13"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding 名字}"
+                                               FontSize="11"
+                                               Margin="5,0,0,0"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <!-- 底部:天气 -->
+            <Border Grid.Row="6"
+                    Padding="12,8,12,10"
+                    BorderBrush="{StaticResource 边框画刷}"
+                    BorderThickness="0,1,0,0"
+                    Visibility="{Binding 天气.有数据, Converter={StaticResource 布尔转可见}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding 天气.天气图标}"
+                               FontFamily="Segoe UI Emoji"
+                               FontSize="22"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding 天气.温度}"
+                                       FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{StaticResource 主文字画刷}"/>
+                            <TextBlock Text="°C"
+                                       FontSize="11"
+                                       Foreground="{StaticResource 副文字画刷}"
+                                       Margin="2,4,0,0"/>
+                            <TextBlock Text="{Binding 天气.天气}"
+                                       FontSize="11"
+                                       Foreground="{StaticResource 主文字画刷}"
+                                       Margin="8,4,0,0"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                            <TextBlock Text="{Binding 天气.城市}"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text=" · 湿"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="{Binding 天气.湿度}"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="% · "
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="{Binding 天气.风向}"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="风"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text=" "
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="{Binding 天气.风力}"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                            <TextBlock Text="级"
+                                       FontSize="10"
+                                       Foreground="{StaticResource 副文字画刷}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
